@@ -157,6 +157,8 @@ section[id], main[id] { scroll-margin-top: 80px; }
 
 /* ===== CONTACTO ===== */
 #contacto .actions { margin-top: .75rem; }
+.button--whatsapp { border: 0; cursor: pointer; }
+[data-whatsapp-status]:not(:empty) { margin-top: .5rem; }
 
 /* ===== FOOTER ===== */
 .footer { border-top: 1px solid var(--line); color: var(--muted); }

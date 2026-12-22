@@ -163,11 +163,13 @@
       <h2 id="contacto-titulo">Contacto</h2>
       <div>
         <p>¿Necesitas lanzar una web o mejorar la que ya tienes? Cuéntame qué ofrece tu negocio, qué quieres lograr y cuándo te gustaría publicarla. Con eso podemos definir el alcance y preparar una cotización.</p>
-        <p>Búscame en WhatsApp como <strong>@crizvillafan</strong>.</p>
+        <p>Búscame en WhatsApp como <strong id="whatsapp-username">@crizvillafan</strong>.</p>
         <div class="actions">
-          <a class="button" href="https://www.linkedin.com/in/crizcode?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios">Escríbeme por LinkedIn</a>
+          <button class="button button--whatsapp" type="button" aria-describedby="whatsapp-username" data-copy-whatsapp hidden>Copiar usuario de WhatsApp</button>
+          <a href="https://www.linkedin.com/in/crizcode?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios">Escríbeme por LinkedIn</a>
           <a href="https://github.com/crizcode">GitHub</a>
         </div>
+        <p role="status" data-whatsapp-status></p>
       </div>
     </section>
   </main>
