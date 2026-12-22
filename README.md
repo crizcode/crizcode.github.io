@@ -13,7 +13,6 @@ Portafolio de desarrollo Full Stack en HTML, CSS y JavaScript. Abre `index.html`
 
 ## Contenido personal
 
-- Sustituye las cinco fichas de ejemplo en `index.html` por proyectos propios. Incluye el objetivo, el stack, las prácticas aplicadas y los enlaces reales a la demo y al repositorio.
+- Actualiza las fichas de `index.html` cuando agregues proyectos públicos. Las aplicaciones con varios componentes agrupan sus repositorios en una ficha.
 - Añade el correo público como enlace `mailto:` en Contacto cuando tengas la dirección que quieras publicar.
-- Cambia las ilustraciones en `assets/img/` por capturas de tus proyectos y actualiza el texto alternativo.
 - El sitio de usuario usa rutas desde la raíz en `404.html` para que el CSS y el regreso al inicio funcionen también desde rutas anidadas. La vista local usa rutas relativas.
