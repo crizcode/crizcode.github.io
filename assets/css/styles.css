@@ -116,6 +116,20 @@ section[id], main[id] { scroll-margin-top: 80px; }
   background: var(--surface);
   color: var(--accent);
 }
+.project__capture {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  overflow: hidden;
+  background: #18181c;
+}
+.project__capture img {
+  display: block;
+  width: 100%;
+  height: clamp(7rem, 24vw, 10rem);
+  object-fit: contain;
+}
 .project__body p { color: var(--muted); }
 .project__links {
   width: 100%;
