@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101012">
+  <meta name="robots" content="noindex">
+  <title>Página no encontrada · CrizCode</title>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/main.js" defer></script>
+  <script>
+    if (location.protocol === 'file:') {
+      document.querySelector('link[rel="stylesheet"]').href = 'assets/css/styles.css';
+      const script = document.createElement('script');
+      script.src = 'assets/js/main.js';
+      document.head.append(script);
+    }
+  </script>
+</head>
+<body>
+  <main class="wrap missing">
+    <p class="hero__name">Error 404</p>
+    <h1>Página no encontrada</h1>
+    <p>La dirección puede haber cambiado. Puedes volver al inicio del portafolio.</p>
+    <a class="button" id="home" href="/">Volver al inicio</a>
+  </main>
+  <script>
+    if (location.protocol === 'file:') document.getElementById('home').href = 'index.html';
+  </script>
+</body>
+</html>
