@@ -330,12 +330,20 @@
       <form class="panel quote-form" id="quote-form" aria-labelledby="quote-title" hidden>
         <h3 id="quote-title">Cuéntame sobre tu proyecto</h3>
         <div class="quote-form__row">
-          <div><label for="quote-name">Nombre</label><input id="quote-name" name="name" autocomplete="name" required maxlength="100"></div>
-          <div><label for="quote-email">Tu correo</label><input id="quote-email" name="email" type="email" autocomplete="email" required maxlength="150"></div>
+          <div>
+            <label for="quote-name">Nombre</label>
+            <input id="quote-name" name="name" autocomplete="name" required maxlength="100" placeholder="Tu nombre" aria-describedby="quote-name-error" data-required-message="Escribe tu nombre.">
+            <p class="quote-form__error" id="quote-name-error" hidden></p>
+          </div>
+          <div>
+            <label for="quote-email">Tu correo</label>
+            <input id="quote-email" name="email" type="email" autocomplete="email" required maxlength="150" placeholder="tu@correo.com" aria-describedby="quote-email-error" data-required-message="Escribe tu correo.">
+            <p class="quote-form__error" id="quote-email-error" hidden></p>
+          </div>
         </div>
         <div>
           <label for="quote-type">Tipo de proyecto</label>
-          <select id="quote-type" name="type" required>
+          <select id="quote-type" name="type" required aria-describedby="quote-type-error" data-required-message="Selecciona un tipo de proyecto.">
             <option value="" selected disabled>Selecciona una opción</option>
             <option>Web de servicios</option>
             <option>Catálogo o tienda</option>
@@ -344,15 +352,17 @@
             <option>Hosting y dominio</option>
             <option>Otro</option>
           </select>
+          <p class="quote-form__error" id="quote-type-error" hidden></p>
         </div>
         <div>
           <label for="quote-message">¿Qué necesitas?</label>
-          <textarea id="quote-message" name="message" rows="4" required maxlength="1500" placeholder="Describe tu idea, el plazo y tu web actual, si la tienes."></textarea>
+          <textarea id="quote-message" name="message" rows="4" required maxlength="1500" placeholder="Describe tu idea, el plazo y tu web actual, si la tienes." aria-describedby="quote-message-error" data-required-message="Describe qué necesitas para tu proyecto."></textarea>
+          <p class="quote-form__error" id="quote-message-error" hidden></p>
         </div>
         <button class="button button--copy" type="submit">Preparar correo <span aria-hidden="true">↗</span></button>
-        <p class="quote-form__note">Revisa el borrador y envíalo desde tu aplicación de correo.</p>
+        <p class="quote-form__note">Todos los campos son obligatorios. Tú envías el borrador desde tu aplicación de correo.</p>
+        <p class="quote-form__status" role="status" data-quote-status></p>
         <div class="quote-form__draft" hidden>
-          <p role="status">Borrador preparado.</p>
           <a class="button button--secondary" id="quote-draft">Abrir borrador</a>
         </div>
       </form>

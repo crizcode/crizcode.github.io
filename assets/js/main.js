@@ -240,44 +240,75 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
 
 const quoteForm = document.getElementById('quote-form');
 const quoteDraft = document.getElementById('quote-draft');
+const quoteStatus = document.querySelector('[data-quote-status]');
 
-if (quoteForm && quoteDraft) {
+if (quoteForm && quoteDraft && quoteStatus) {
   const draftPanel = quoteDraft.parentElement;
-  const nameField = quoteForm.elements.namedItem('name');
-  const messageField = quoteForm.elements.namedItem('message');
+  const fields = [...quoteForm.querySelectorAll('[data-required-message]')];
 
+  function readField(field) {
+    return field.value.replace(/\r\n?/g, '\n')
+      .replace(field.name === 'message' ? /[\x00-\x08\x0b-\x1f\x7f]/g : /[\x00-\x1f\x7f]/g, ' ')
+      .trim();
+  }
+
+  function validateField(field) {
+    const value = readField(field);
+    let message = '';
+    if (!value) message = field.dataset.requiredMessage;
+    else if (field.validity.typeMismatch) message = 'Ingresa un correo válido, por ejemplo, nombre@dominio.com.';
+    else if (field.maxLength > 0 && value.length > field.maxLength) {
+      message = 'Usa como máximo ' + field.maxLength + ' caracteres.';
+    }
+
+    const hint = document.getElementById(field.getAttribute('aria-describedby'));
+    hint.textContent = message;
+    hint.hidden = !message;
+    if (message) field.setAttribute('aria-invalid', 'true');
+    else field.removeAttribute('aria-invalid');
+    return !message;
+  }
+
+  function clearDraft() {
+    draftPanel.hidden = true;
+    quoteDraft.removeAttribute('href');
+    quoteStatus.textContent = '';
+    quoteStatus.removeAttribute('data-state');
+  }
+
+  quoteForm.noValidate = true;
   quoteForm.hidden = false;
   quoteForm.addEventListener('submit', (event) => {
     event.preventDefault();
-    const fields = new FormData(quoteForm);
-    const name = fields.get('name').replace(/[\x00-\x1f\x7f]/g, ' ').trim();
-    const message = fields.get('message')
-      .replace(/\r\n?/g, '\n')
-      .replace(/[\x00-\x08\x0b-\x1f\x7f]/g, '')
-      .trim();
+    clearDraft();
 
-    nameField.setCustomValidity(name ? '' : 'Escribe tu nombre.');
-    messageField.setCustomValidity(message ? '' : 'Describe qué necesitas para tu proyecto.');
-    if (!quoteForm.reportValidity()) return;
+    const invalid = fields.filter((field) => !validateField(field));
+    if (invalid.length) {
+      quoteStatus.dataset.state = 'error';
+      quoteStatus.textContent = 'Revisa los campos marcados para preparar el borrador.';
+      invalid[0].focus();
+      return;
+    }
 
+    const values = Object.fromEntries(fields.map((field) => [field.name, readField(field)]));
     const body = [
       'Hola, Cristian. Quisiera cotizar un proyecto.',
       '',
-      'Nombre: ' + name,
-      'Correo: ' + fields.get('email').trim(),
-      'Tipo de proyecto: ' + fields.get('type'),
+      'Nombre: ' + values.name,
+      'Correo: ' + values.email,
+      'Tipo de proyecto: ' + values.type,
       '',
-      message
+      values.message
     ].join('\n');
     // Form values belong only in the encoded plain-text body.
     quoteDraft.href = 'mailto:crizcode09@gmail.com?subject=Cotizaci%C3%B3n%20web&body=' + encodeURIComponent(body);
     draftPanel.hidden = false;
+    quoteStatus.dataset.state = 'ready';
+    quoteStatus.textContent = 'Borrador listo. Ábrelo para revisarlo y enviarlo desde tu correo.';
     quoteDraft.focus();
   });
-  quoteForm.addEventListener('input', () => {
-    nameField.setCustomValidity('');
-    messageField.setCustomValidity('');
-    draftPanel.hidden = true;
-    quoteDraft.removeAttribute('href');
+  quoteForm.addEventListener('input', (event) => {
+    clearDraft();
+    if (fields.includes(event.target) && event.target.hasAttribute('aria-invalid')) validateField(event.target);
   });
 }

@@ -1,6 +1,7 @@
 /* ===== VARIABLES ===== */
 :root {
   color-scheme: light;
+  --form-error: #962f2f;
   --bg: #f5f7f0;
   --surface: #fff;
   --text: #22251d;
@@ -21,6 +22,7 @@
 :root:not([data-theme]),
 :root[data-theme="dark"] {
   color-scheme: dark;
+  --form-error: #ffaaa3;
   --bg: #0a0d09;
   --surface: #131810;
   --text: #f4f6f0;
@@ -533,7 +535,19 @@ section[id], main[id] { scroll-margin-top: 80px; }
 .quote-form textarea { resize: vertical; }
 .quote-form .button { justify-self: start; }
 .quote-form__note { font-size: .875rem; }
-.quote-form__draft { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; }
+.quote-form :is(input, select, textarea)[aria-invalid="true"] { border-color: var(--form-error); }
+.quote-form__error { margin-top: .25rem; color: var(--form-error); font-size: .85rem; }
+.quote-form__status:empty { display: none; }
+.quote-form__status {
+  padding: .65rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--chip);
+  font-size: .9rem;
+}
+.quote-form__status[data-state="error"] { border-color: var(--form-error); color: var(--form-error); }
+.quote-form__status[data-state="ready"] { color: var(--accent); }
+.quote-form__draft { display: flex; }
 
 /* ===== FOOTER ===== */
 .footer {
