@@ -135,7 +135,7 @@ if (sections.length) {
         observer.unobserve(entry.target);
       });
     });
-    document.querySelectorAll('.hero__grid > *, .section h2, .service, .about__steps li, .about__photo, .stack__group, .project, .trust-card, .faq-item, .contact__channel, .quote-form').forEach((item) => reveal.observe(item));
+    document.querySelectorAll('.hero__grid > *, .section h2, .service, .about__steps li, .stack__group, .project, .trust-card, .faq-item, .contact__channel, .quote-form').forEach((item) => reveal.observe(item));
   }
 }
 

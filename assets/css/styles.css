@@ -264,9 +264,6 @@ section[id], main[id] { scroll-margin-top: 80px; }
   font: 600 .82rem/1.4 var(--mono);
 }
 .about__steps span { color: var(--muted); font-size: .9rem; }
-.about__photo { display: grid; grid-template-columns: minmax(0, 7rem) minmax(0, 1fr); align-items: center; gap: .85rem; margin: 1rem 0 0; }
-.about__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 83%; border-radius: .65rem; }
-.about__photo figcaption { color: var(--muted); font-size: .875rem; }
 
 /* ===== STACK ===== */
 .stack, .projects { display: grid; gap: 1rem; }
