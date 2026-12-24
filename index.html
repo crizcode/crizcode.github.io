@@ -17,6 +17,7 @@
   <title>Cristian Villafana · Desarrollo web y WordPress</title>
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="header">
     <div class="wrap header__inner">
@@ -66,6 +67,11 @@
         <li>HTML5 y CSS3</li><li>JavaScript</li><li>Angular</li><li>Node.js</li><li>WordPress</li><li>Hosting y dominio</li>
       </ul>
     </div>
+    <dl class="wrap portfolio-stats" aria-label="Resumen del portafolio">
+      <div><dt>Proyectos en el portafolio</dt><dd>6</dd></div>
+      <div><dt>Repositorios públicos</dt><dd>10</dd></div>
+      <div><dt>Servicios web</dt><dd>3</dd></div>
+    </dl>
     <section class="section wrap" id="servicios" aria-labelledby="servicios-titulo">
       <h2 id="servicios-titulo">Servicios</h2>
       <div class="services">
@@ -233,33 +239,100 @@
           <p>Sí. Si necesitas cambiar textos, precios o imágenes por tu cuenta, podemos usar WordPress.</p>
         </details>
         <details class="panel faq-item">
+          <summary>¿La web funcionará bien en celular?</summary>
+          <p>Sí. Diseño interfaces adaptables y reviso la navegación, la lectura y los formularios en pantallas pequeñas antes de publicar.</p>
+        </details>
+        <details class="panel faq-item">
           <summary>¿Puedes configurar el hosting y el dominio?</summary>
           <p>Sí. Puedo configurar el alojamiento, conectar tu dominio, activar HTTPS y revisar la web contigo antes de publicarla.</p>
         </details>
       </div>
     </section>
-    <section class="section wrap about" id="contacto" aria-labelledby="contacto-titulo">
-      <h2 id="contacto-titulo">¿Tienes un proyecto en mente?</h2>
-      <div>
-        <p>Para cotizar, cuéntame qué ofrece tu negocio, qué necesitas que haga la web y cuándo te gustaría publicarla. Si ya tienes un sitio, incluye el enlace.</p>
-        <p>Búscame en WhatsApp como <strong id="whatsapp-username">@crizvillafan</strong>.</p>
-        <p>También puedes escribirme a <a href="mailto:crizcode09@gmail.com">crizcode09@gmail.com</a>.</p>
-        <div class="panel contact__template">
-          <h3>Mensaje para cotizar</h3>
-          <p id="whatsapp-message">Hola, Cristian. Quisiera cotizar una web para [mi negocio]. Necesito [qué debe hacer la web] y me gustaría publicarla [fecha aproximada]. Mi sitio actual es [enlace, si aplica].</p>
+    <section class="section wrap contact" id="contacto" aria-labelledby="contacto-titulo">
+      <div class="contact__info">
+        <h2 id="contacto-titulo">¿Tienes un proyecto en mente?</h2>
+        <p>Cuéntame qué ofrece tu negocio, qué necesitas que haga la web y cuándo te gustaría publicarla. Si ya tienes un sitio, incluye el enlace.</p>
+        <div class="contact__channels">
+          <div class="panel contact__channel">
+            <strong>Correo</strong>
+            <a id="contact-email" href="mailto:crizcode09@gmail.com">crizcode09@gmail.com</a>
+            <button class="button button--copy button--secondary" type="button" data-copy-text="contact-email" hidden>Copiar correo</button>
+          </div>
+          <div class="panel contact__channel">
+            <strong>WhatsApp</strong>
+            <span id="whatsapp-username">@crizvillafan</span>
+            <button class="button button--copy button--secondary" type="button" data-copy-text="whatsapp-username" hidden>Copiar usuario</button>
+          </div>
         </div>
-        <div class="actions">
-          <button class="button button--copy" type="button" aria-describedby="whatsapp-message" data-copy-text="whatsapp-message" hidden>Copiar mensaje</button>
-          <button class="button button--copy button--secondary" type="button" aria-describedby="whatsapp-username" data-copy-text="whatsapp-username" hidden>Copiar usuario</button>
+        <div class="panel contact__template">
+          <h3>Mensaje para WhatsApp</h3>
+          <p id="whatsapp-message">Hola, Cristian. Quisiera cotizar una web para [mi negocio]. Necesito [qué debe hacer la web] y me gustaría publicarla [fecha aproximada]. Mi sitio actual es [enlace, si aplica].</p>
+          <button class="button button--copy button--secondary" type="button" data-copy-text="whatsapp-message" hidden>Copiar mensaje</button>
         </div>
         <p role="status" data-copy-status></p>
       </div>
+      <form class="panel quote-form" id="quote-form" aria-labelledby="quote-title" hidden>
+        <h3 id="quote-title">Cuéntame sobre tu proyecto</h3>
+        <div class="quote-form__row">
+          <div><label for="quote-name">Nombre</label><input id="quote-name" name="name" autocomplete="name" required maxlength="100"></div>
+          <div><label for="quote-email">Tu correo</label><input id="quote-email" name="email" type="email" autocomplete="email" required maxlength="150"></div>
+        </div>
+        <div>
+          <label for="quote-type">Tipo de proyecto</label>
+          <select id="quote-type" name="type" required>
+            <option value="" selected disabled>Selecciona una opción</option>
+            <option>Web de servicios</option>
+            <option>Catálogo o tienda</option>
+            <option>Aplicación web</option>
+            <option>Rediseño o WordPress</option>
+            <option>Hosting y dominio</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div>
+          <label for="quote-message">¿Qué necesitas?</label>
+          <textarea id="quote-message" name="message" rows="4" required maxlength="1500" placeholder="Describe tu idea, el plazo y tu web actual, si la tienes."></textarea>
+        </div>
+        <button class="button button--copy" type="submit">Preparar correo <span aria-hidden="true">↗</span></button>
+        <p class="quote-form__note">Revisa el borrador y envíalo desde tu aplicación de correo.</p>
+        <div class="quote-form__draft" hidden>
+          <p role="status">Borrador preparado.</p>
+          <a class="button button--secondary" id="quote-draft">Abrir borrador</a>
+        </div>
+      </form>
     </section>
   </main>
   <footer class="footer">
-    <div class="wrap footer__inner">
-      <p>© <span data-year>2026</span> CrizCode</p>
-      <a href="https://github.com/crizcode/crizcode.github.io">Repositorio del portafolio</a>
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <a href="#inicio" class="brand"><img src="assets/img/marca.svg" width="32" height="32" alt="">crizcode</a>
+          <p>Sitios y aplicaciones web a medida para negocios.</p>
+        </div>
+        <nav aria-label="Navegación del pie de página">
+          <h2>Explora</h2>
+          <ul>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#sobre-mi">Sobre mí</a></li>
+            <li><a href="#stack">Stack</a></li>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#faq">Dudas comunes</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Contacto</h2>
+          <ul>
+            <li><a href="mailto:crizcode09@gmail.com">crizcode09@gmail.com</a></li>
+            <li><a href="#contacto">WhatsApp · @crizvillafan</a></li>
+            <li><a href="https://www.linkedin.com/in/crizcode/">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__inner">
+        <p>© <span data-year>2026</span> Cristian Villafana</p>
+        <a href="https://github.com/crizcode/crizcode.github.io">Repositorio del portafolio</a>
+        <a class="back-top" href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
+      </div>
     </div>
   </footer>
 </body>

@@ -76,7 +76,14 @@ const siteHeader = mobileQuote?.closest('.header');
 const hero = document.getElementById('inicio');
 const contact = document.getElementById('contacto');
 
+const scrollProgress = document.querySelector('.scroll-progress');
+
 function updateNavigation() {
+  if (scrollProgress) {
+    const range = root.scrollHeight - window.innerHeight;
+    const progress = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
+    scrollProgress.style.transform = `scaleX(${progress})`;
+  }
   if (mobileQuote && siteHeader && hero && contact) {
     // Keep the threshold aligned with the gap above anchor targets.
     const anchorOffset = parseFloat(getComputedStyle(hero).scrollMarginTop) || 0;
@@ -173,5 +180,33 @@ if (copyStatus && navigator.clipboard?.writeText) {
         copyStatus.textContent = 'Puedes seleccionar el texto y copiarlo manualmente.';
       }
     });
+  });
+}
+
+const quoteForm = document.getElementById('quote-form');
+const quoteDraft = document.getElementById('quote-draft');
+const contactEmail = document.getElementById('contact-email');
+
+if (quoteForm && quoteDraft && contactEmail) {
+  const draftPanel = quoteDraft.parentElement;
+  quoteForm.hidden = false;
+  quoteForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const fields = new FormData(quoteForm);
+    const subject = encodeURIComponent('Cotización: ' + fields.get('type'));
+    const body = encodeURIComponent(
+      'Hola, Cristian. Quisiera cotizar un proyecto.\n\n' +
+      'Nombre: ' + fields.get('name').trim() + '\n' +
+      'Correo: ' + fields.get('email').trim() + '\n' +
+      'Tipo de proyecto: ' + fields.get('type') + '\n\n' +
+      fields.get('message').trim()
+    );
+    quoteDraft.href = contactEmail.href + '?subject=' + subject + '&body=' + body;
+    draftPanel.hidden = false;
+    quoteDraft.focus();
+  });
+  quoteForm.addEventListener('input', () => {
+    draftPanel.hidden = true;
+    quoteDraft.removeAttribute('href');
   });
 }
