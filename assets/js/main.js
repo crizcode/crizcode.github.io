@@ -192,15 +192,15 @@ if (stats && !reducedMotion.matches && 'IntersectionObserver' in window) {
     observer.disconnect();
 
     const values = [...stats.querySelectorAll('dd')].map((element) => ({
-      element, total: Number(element.textContent), prefix: element.textContent.startsWith('+') ? '+' : ''
+      element, total: Number.parseInt(element.textContent, 10), suffix: element.textContent.slice(-1)
     }));
     const start = performance.now();
 
     function count(now) {
       const progress = reducedMotion.matches ? 1 : Math.min((now - start) / 850, 1);
       const eased = 1 - (1 - progress) ** 3;
-      values.forEach(({ element, total, prefix }) => {
-        element.textContent = prefix + Math.round(total * eased);
+      values.forEach(({ element, total, suffix }) => {
+        element.textContent = Math.round(total * eased) + suffix;
       });
       if (progress < 1) requestAnimationFrame(count);
     }
@@ -209,6 +209,24 @@ if (stats && !reducedMotion.matches && 'IntersectionObserver' in window) {
   countObserver.observe(stats);
 }
 
+const techStrip = document.querySelector('.tech-strip');
+const techTrack = techStrip?.querySelector('.tech-strip__track');
+
+if (techTrack?.firstElementChild) {
+  const duplicate = techTrack.firstElementChild.cloneNode(true);
+  duplicate.classList.add('tech-strip__copy');
+  duplicate.setAttribute('aria-hidden', 'true');
+  techTrack.append(duplicate);
+
+  const syncTechStrip = () => {
+    techStrip.toggleAttribute('data-loop', !reducedMotion.matches);
+    if (reducedMotion.matches) techStrip.removeAttribute('tabindex');
+    else techStrip.tabIndex = 0;
+  };
+
+  syncTechStrip();
+  reducedMotion.addEventListener('change', syncTechStrip);
+}
 if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   document.querySelectorAll('.stack__group').forEach((card) => {
     card.addEventListener('pointermove', (event) => {
