@@ -209,14 +209,17 @@
     <section class="section wrap about" id="contacto" aria-labelledby="contacto-titulo">
       <h2 id="contacto-titulo">Contacto</h2>
       <div>
-        <p>¿Necesitas lanzar una web o mejorar la que ya tienes? Cuéntame qué ofrece tu negocio, qué quieres lograr y cuándo te gustaría publicarla. Con eso podemos definir el alcance y preparar una cotización.</p>
+        <p>Para cotizar, cuéntame qué ofrece tu negocio, qué necesitas que haga la web y cuándo te gustaría publicarla. Si ya tienes un sitio, incluye el enlace.</p>
         <p>Búscame en WhatsApp como <strong id="whatsapp-username">@crizvillafan</strong>.</p>
-        <div class="actions">
-          <button class="button button--whatsapp" type="button" aria-describedby="whatsapp-username" data-copy-whatsapp hidden>Copiar usuario de WhatsApp</button>
-          <a href="https://www.linkedin.com/in/crizcode?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios">Escríbeme por LinkedIn</a>
-          <a href="https://github.com/crizcode">GitHub</a>
+        <div class="panel contact__template">
+          <h3>Mensaje para cotizar</h3>
+          <p id="whatsapp-message">Hola, Cristian. Quisiera cotizar una web para [mi negocio]. Necesito [qué debe hacer la web] y me gustaría publicarla [fecha aproximada]. Mi sitio actual es [enlace, si aplica].</p>
         </div>
-        <p role="status" data-whatsapp-status></p>
+        <div class="actions">
+          <button class="button button--copy" type="button" aria-describedby="whatsapp-message" data-copy-text="whatsapp-message" hidden>Copiar mensaje</button>
+          <button class="button button--copy button--secondary" type="button" aria-describedby="whatsapp-username" data-copy-text="whatsapp-username" hidden>Copiar usuario</button>
+        </div>
+        <p role="status" data-copy-status></p>
       </div>
     </section>
   </main>

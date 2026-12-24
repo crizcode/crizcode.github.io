@@ -202,8 +202,11 @@ section[id], main[id] { scroll-margin-top: 80px; }
 
 /* ===== CONTACTO ===== */
 #contacto .actions { margin-top: .75rem; }
-.button--whatsapp { border: 0; cursor: pointer; }
-[data-whatsapp-status]:not(:empty) { margin-top: .5rem; }
+.contact__template { margin-block-start: 1rem; padding: 1rem; }
+.contact__template h3 { margin-block-end: .5rem; font-size: 1.05rem; }
+.button--copy { border: 1px solid var(--button); cursor: pointer; }
+.button--secondary { border-color: var(--line); background: var(--surface); color: var(--accent); }
+[data-copy-status]:not(:empty) { margin-top: .5rem; }
 
 /* ===== FOOTER ===== */
 .footer { border-top: 1px solid var(--line); color: var(--muted); }

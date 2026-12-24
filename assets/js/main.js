@@ -141,18 +141,22 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 const year = document.querySelector('[data-year]');
 if (year) year.textContent = new Date().getFullYear();
 
-const copyWhatsApp = document.querySelector('[data-copy-whatsapp]');
-const whatsAppUsername = document.getElementById('whatsapp-username');
-const whatsAppStatus = document.querySelector('[data-whatsapp-status]');
+const copyStatus = document.querySelector('[data-copy-status]');
 
-if (copyWhatsApp && whatsAppUsername && whatsAppStatus && navigator.clipboard?.writeText) {
-  copyWhatsApp.hidden = false;
-  copyWhatsApp.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(whatsAppUsername.textContent.trim());
-      whatsAppStatus.textContent = 'Usuario copiado. Búscalo en WhatsApp.';
-    } catch {
-      whatsAppStatus.textContent = 'Puedes copiar el usuario directamente del texto.';
-    }
+if (copyStatus && navigator.clipboard?.writeText) {
+  document.querySelectorAll('[data-copy-text]').forEach((button) => {
+    const source = document.getElementById(button.dataset.copyText);
+    if (!source) return;
+
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      copyStatus.textContent = '';
+      try {
+        await navigator.clipboard.writeText(source.textContent.trim());
+        copyStatus.textContent = 'Copiado al portapapeles.';
+      } catch {
+        copyStatus.textContent = 'Puedes seleccionar el texto y copiarlo manualmente.';
+      }
+    });
   });
 }
