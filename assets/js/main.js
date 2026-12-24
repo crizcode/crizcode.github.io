@@ -242,8 +242,12 @@ const quoteForm = document.getElementById('quote-form');
 const quoteDraft = document.getElementById('quote-draft');
 const quoteStatus = document.querySelector('[data-quote-status]');
 
-if (quoteForm && quoteDraft && quoteStatus) {
-  const draftPanel = quoteDraft.parentElement;
+const quoteFields = quoteForm?.querySelector('.quote-form__fields');
+const quoteReady = document.getElementById('quote-ready-title');
+const draftPanel = quoteForm?.querySelector('.quote-form__draft');
+const quoteRestart = quoteForm?.querySelector('[data-quote-restart]');
+
+if (quoteForm && quoteDraft && quoteStatus && quoteFields && quoteReady && draftPanel && quoteRestart) {
   const fields = [...quoteForm.querySelectorAll('[data-required-message]')];
 
   function readField(field) {
@@ -270,6 +274,7 @@ if (quoteForm && quoteDraft && quoteStatus) {
   }
 
   function clearDraft() {
+    quoteFields.hidden = false;
     draftPanel.hidden = true;
     quoteDraft.removeAttribute('href');
     quoteStatus.textContent = '';
@@ -302,10 +307,14 @@ if (quoteForm && quoteDraft && quoteStatus) {
     ].join('\n');
     // Form values belong only in the encoded plain-text body.
     quoteDraft.href = 'mailto:crizcode09@gmail.com?subject=Cotizaci%C3%B3n%20web&body=' + encodeURIComponent(body);
+    quoteFields.hidden = true;
     draftPanel.hidden = false;
-    quoteStatus.dataset.state = 'ready';
-    quoteStatus.textContent = 'Borrador listo. Ábrelo para revisarlo y enviarlo desde tu correo.';
-    quoteDraft.focus();
+    quoteReady.focus();
+  });
+  quoteRestart.addEventListener('click', () => {
+    quoteForm.reset();
+    clearDraft();
+    fields[0]?.focus();
   });
   quoteForm.addEventListener('input', (event) => {
     clearDraft();

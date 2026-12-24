@@ -520,7 +520,7 @@ section[id], main[id] { scroll-margin-top: 80px; }
 .button--copy { border: 1px solid var(--button); cursor: pointer; }
 .button--secondary { border-color: var(--line); background: var(--surface); color: var(--accent); }
 [data-copy-status]:not(:empty) { margin-top: .5rem; }
-.quote-form, .quote-form__row { display: grid; gap: .75rem; }
+.quote-form, .quote-form__fields, .quote-form__row { display: grid; gap: .75rem; }
 .quote-form label { display: block; margin-bottom: .25rem; font-weight: 650; }
 .quote-form :is(input, select, textarea) {
   width: 100%;
@@ -546,8 +546,28 @@ section[id], main[id] { scroll-margin-top: 80px; }
   font-size: .9rem;
 }
 .quote-form__status[data-state="error"] { border-color: var(--form-error); color: var(--form-error); }
-.quote-form__status[data-state="ready"] { color: var(--accent); }
-.quote-form__draft { display: flex; }
+.quote-form__draft {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .75rem;
+  min-height: clamp(14rem, 28vw, 20rem);
+  padding: clamp(.25rem, 2vw, 1rem);
+  text-align: center;
+}
+.quote-form__draft p { max-width: 32ch; color: var(--muted); }
+.quote-form__check {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--chip);
+  color: var(--accent);
+  font-size: 1.6rem;
+}
+.quote-form__draft-actions { justify-content: center; gap: .5rem; }
 
 /* ===== FOOTER ===== */
 .footer {
