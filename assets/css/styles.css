@@ -214,6 +214,21 @@ section[id], main[id] { scroll-margin-top: 80px; }
 .missing { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 1rem; padding-block: 2rem; }
 
 /* ===== RESPONSIVE ===== */
+.header__quote { display: none; }
+@media (width < 48rem) {
+  .header__inner { gap: .4rem; }
+  .header__quote {
+    display: inline-flex;
+    margin-inline-start: auto;
+    padding-inline: .55rem;
+    font-size: .8125rem;
+    white-space: nowrap;
+  }
+  .nav--ready { margin-inline-start: 0; }
+}
+@media (width < 25.5rem) {
+  .brand__text { display: none; }
+}
 @media (min-width: 48rem) {
   .wrap { width: min(100% - 4rem, 72rem); }
   .header__inner { flex-wrap: nowrap; gap: 1rem; }
