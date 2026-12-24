@@ -41,8 +41,8 @@
       <div>
         <p class="hero__name">Cristian Villafana</p>
         <h1 id="titulo">Páginas web<br>para tu negocio<span>.</span></h1>
-        <p class="hero__intro">Desarrollo sitios y aplicaciones web a medida para que tus clientes conozcan lo que ofreces y puedan contactarte, solicitar una cotización o comprar con facilidad.</p>
-        <div class="actions">
+        <p class="hero__intro">Diseño y desarrollo sitios y aplicaciones web a medida para mostrar tus servicios, recibir cotizaciones y facilitar compras.</p>
+        <div class="actions hero__actions">
           <a class="button" href="#contacto">Hablemos de tu web <span aria-hidden="true">↘</span></a>
           <a href="#proyectos">Ver proyectos</a>
         </div>
@@ -53,9 +53,13 @@
     </section>
     <section class="section wrap about" id="sobre-mi" aria-labelledby="sobre-titulo">
       <h2 id="sobre-titulo">Sobre mí</h2>
-      <div>
-        <p>Soy desarrollador Full Stack con foco en frontend. Creo sitios y aplicaciones web a medida, desde páginas de servicios y catálogos hasta interfaces conectadas a una API. También trabajo con WordPress cuando el proyecto requiere que puedas actualizar el contenido por tu cuenta.</p>
-        <p>Desde el inicio definimos qué debe lograr la web y qué necesita encontrar tu cliente. Desarrollo una interfaz clara y fácil de usar desde el celular, configuro el hosting, el dominio y HTTPS, y reviso contigo los formularios y enlaces antes de publicar.</p>
+      <div class="about__content">
+        <p>Soy desarrollador Full Stack con foco en frontend. Creo páginas de servicios, catálogos y aplicaciones a medida. También uso WordPress cuando necesitas editar el contenido por tu cuenta.</p>
+        <ol class="about__steps" aria-label="Cómo trabajo">
+          <li><strong>Definimos el objetivo</strong><span>Acordamos qué necesita tu negocio y qué debe encontrar tu cliente.</span></li>
+          <li><strong>Desarrollo tu web</strong><span>Preparo una interfaz clara y fácil de usar desde el celular.</span></li>
+          <li><strong>La dejamos lista para publicar</strong><span>Configuro hosting, dominio y HTTPS, y revisamos juntos los formularios y enlaces.</span></li>
+        </ol>
         <figure class="about__photo">
           <img src="assets/img/cristian-laguna.jpg" width="960" height="1280" alt="Cristian junto a una laguna turquesa durante una caminata" loading="lazy" decoding="async">
           <figcaption>Fuera del trabajo, disfruto caminar en la montaña.</figcaption>
@@ -89,11 +93,14 @@
     </section>
     <section class="section wrap" id="proyectos" aria-labelledby="proyectos-titulo">
       <h2 id="proyectos-titulo">Proyectos</h2>
+      <p class="section__intro">Explora tiendas, aplicaciones y sus repositorios.</p>
       <div class="projects">
         <article class="panel project project--aura">
           <div class="project__body">
-            <svg class="project__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-2-5H5L3 9Zm2 0v11h14V9m-10 11v-6h6v6"/></svg>
-            <h3>Aura Radiancia</h3>
+            <div class="project__heading">
+              <svg class="project__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-2-5H5L3 9Zm2 0v11h14V9m-10 11v-6h6v6"/></svg>
+              <h3>Aura Radiancia</h3>
+            </div>
             <a class="project__capture" href="assets/img/aura-radiancia-captura.png" aria-label="Ver captura completa de Aura Radiancia">
               <img src="assets/img/aura-radiancia-captura.png" width="1440" height="850" alt="Inicio de la tienda Aura Radiancia con su navegación y el botón Quiero comprar" loading="lazy" decoding="async">
             </a>
@@ -109,8 +116,10 @@
         </article>
         <article class="panel project project--buscalo">
           <div class="project__body">
-            <svg class="project__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-2-5H5L3 9Zm2 0v11h14V9m-10 11v-6h6v6"/></svg>
-            <h3>Búscalo Store</h3>
+            <div class="project__heading">
+              <svg class="project__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-2-5H5L3 9Zm2 0v11h14V9m-10 11v-6h6v6"/></svg>
+              <h3>Búscalo Store</h3>
+            </div>
             <p>Aplicación Android que conecta a comerciantes con clientes, con una API para gestionar productos.</p>
             <ul class="chips"><li>Kotlin</li><li>Java</li></ul>
             <ul class="project__links" aria-label="Repositorios de Búscalo Store">
@@ -121,8 +130,10 @@
         </article>
         <article class="panel project project--qr">
           <div class="project__body">
-            <svg class="project__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm12 0h3m3 0h.01M15 18v3m3-3h3v3"/></svg>
-            <h3>Búskalo por QR</h3>
+            <div class="project__heading">
+              <svg class="project__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm12 0h3m3 0h.01M15 18v3m3-3h3v3"/></svg>
+              <h3>Búskalo por QR</h3>
+            </div>
             <p>Aplicación iOS para buscar productos escaneando un código QR.</p>
             <ul class="chips"><li>Swift</li><li>iOS</li></ul>
             <ul class="project__links" aria-label="Repositorios de Búskalo por QR">
@@ -132,8 +143,10 @@
         </article>
         <article class="panel project project--parking">
           <div class="project__body">
-            <svg class="project__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zm4 5h6m-6 4h6m-6 4h3"/></svg>
-            <h3>Valet Parking AutoConfianza</h3>
+            <div class="project__heading">
+              <svg class="project__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zm4 5h6m-6 4h6m-6 4h3"/></svg>
+              <h3>Valet Parking AutoConfianza</h3>
+            </div>
             <p>Proyecto académico de gestión de valet parking, con una base de datos y un reporte Jasper.</p>
             <ul class="chips"><li>Java</li><li>SQL</li><li>JasperReports</li></ul>
             <ul class="project__links" aria-label="Repositorios de Valet Parking AutoConfianza">
@@ -143,8 +156,10 @@
         </article>
         <article class="panel project project--flowers">
           <div class="project__body">
-            <svg class="project__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 4.6 12.6a4.5 4.5 0 0 1 6.4-6.4l1 1 1-1a4.5 4.5 0 0 1 6.4 6.4z"/></svg>
-            <h3>Flores para dedicar</h3>
+            <div class="project__heading">
+              <svg class="project__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 4.6 12.6a4.5 4.5 0 0 1 6.4-6.4l1 1 1-1a4.5 4.5 0 0 1 6.4 6.4z"/></svg>
+              <h3>Flores para dedicar</h3>
+            </div>
             <p>Experiencia web con flores animadas y música para compartir una dedicatoria.</p>
             <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
             <ul class="project__links" aria-label="Repositorios de Flores para dedicar">
@@ -154,8 +169,10 @@
         </article>
         <article class="panel project project--valentin">
           <div class="project__body">
-            <svg class="project__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 4.6 12.6a4.5 4.5 0 0 1 6.4-6.4l1 1 1-1a4.5 4.5 0 0 1 6.4 6.4z"/></svg>
-            <h3>San Valentín</h3>
+            <div class="project__heading">
+              <svg class="project__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20 4.6 12.6a4.5 4.5 0 0 1 6.4-6.4l1 1 1-1a4.5 4.5 0 0 1 6.4 6.4z"/></svg>
+              <h3>San Valentín</h3>
+            </div>
             <p>Página web temática de San Valentín.</p>
             <ul class="chips"><li>JavaScript</li><li>Vite</li><li>Tailwind CSS</li></ul>
             <ul class="project__links" aria-label="Repositorios de San Valentín">
