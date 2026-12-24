@@ -378,29 +378,46 @@ section[id], main[id] { scroll-margin-top: 80px; }
 }
 
 /* ===== CONFIANZA ===== */
-.trust-grid { display: grid; gap: .85rem; }
+.trust__head {
+  max-width: 52rem;
+  margin: 0 auto clamp(1.4rem, 4vw, 2.4rem);
+  text-align: center;
+}
+.trust__head h2 { margin: 0; font-size: clamp(1.9rem, 4.6vw, 3.25rem); text-wrap: balance; }
+.trust__label {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  margin-bottom: .7rem;
+  color: var(--accent);
+  font: 650 .78rem/1.5 var(--mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.trust__label::before { content: ""; width: 1.15rem; height: 1px; background: currentColor; }
+.trust-grid { display: grid; gap: clamp(.85rem, 2vw, 1.35rem); }
 .trust-card {
   display: flex;
   flex-direction: column;
-  gap: .65rem;
-  padding: clamp(.9rem, 2vw, 1.35rem);
+  gap: 1rem;
+  padding: clamp(1.05rem, 2.2vw, 1.55rem);
   border-radius: .9rem;
 }
 .trust-card:focus-within { border-color: var(--accent); }
-.trust-card h3 { color: var(--accent); font-size: 1.05rem; }
-.trust-card p { flex: 1; color: var(--muted); font-size: .94rem; }
+.trust-card h3 { color: var(--accent); font: 650 .8rem/1.45 var(--mono); }
+.trust-card p { flex: 1; color: var(--text); font-size: 1rem; }
 .trust-card__source {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: .6rem;
-  padding-top: .7rem;
+  padding-top: 1rem;
   border-top: 1px solid var(--line);
   color: var(--text);
   text-decoration: none;
 }
 .trust-card__source:hover strong { text-decoration: underline; }
-.trust-card__source strong { display: block; font-size: .87rem; line-height: 1.3; }
+.trust-card__source strong { display: block; font-size: .94rem; line-height: 1.3; }
 .trust-card__source small { display: block; color: var(--muted); font-size: .76rem; }
 .trust-card__badge {
   display: grid;
