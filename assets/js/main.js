@@ -80,7 +80,7 @@ const scrollProgress = document.querySelector('.scroll-progress');
 const backTop = document.querySelector('.back-top');
 
 function updateNavigation() {
-  backTop?.toggleAttribute('data-visible', window.scrollY > window.innerHeight * .6);
+  backTop?.toggleAttribute('data-visible', hero && hero.getBoundingClientRect().bottom <= (siteHeader?.offsetHeight ?? 0));
   if (scrollProgress) {
     const range = root.scrollHeight - window.innerHeight;
     const progress = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
@@ -135,7 +135,7 @@ if (sections.length) {
         observer.unobserve(entry.target);
       });
     });
-    document.querySelectorAll('.hero__grid > *, .section h2, .service, .about__steps li, .about__photo, .stack__group, .project, .faq-item, .contact__channel, .quote-form').forEach((item) => reveal.observe(item));
+    document.querySelectorAll('.hero__grid > *, .section h2, .service, .about__steps li, .about__photo, .stack__group, .project, .trust-card, .faq-item, .contact__channel, .quote-form').forEach((item) => reveal.observe(item));
   }
 }
 
@@ -192,36 +192,21 @@ if (stats && !reducedMotion.matches && 'IntersectionObserver' in window) {
     observer.disconnect();
 
     const values = [...stats.querySelectorAll('dd')].map((element) => ({
-      element, total: Number(element.textContent)
+      element, total: Number(element.textContent), prefix: element.textContent.startsWith('+') ? '+' : ''
     }));
     const start = performance.now();
 
     function count(now) {
       const progress = reducedMotion.matches ? 1 : Math.min((now - start) / 850, 1);
       const eased = 1 - (1 - progress) ** 3;
-      values.forEach(({ element, total }) => {
-        element.textContent = Math.round(total * eased);
+      values.forEach(({ element, total, prefix }) => {
+        element.textContent = prefix + Math.round(total * eased);
       });
       if (progress < 1) requestAnimationFrame(count);
     }
     requestAnimationFrame(count);
   }, { threshold: .45 });
   countObserver.observe(stats);
-}
-
-const techTrack = document.querySelector('.tech-strip__track');
-const techToggle = document.querySelector('.tech-strip__toggle');
-if (techTrack && techToggle) {
-  const copy = techTrack.firstElementChild.cloneNode(true);
-  copy.setAttribute('aria-hidden', 'true');
-  copy.classList.add('tech-strip__copy');
-  techTrack.append(copy);
-  techToggle.hidden = false;
-  techToggle.addEventListener('click', () => {
-    const paused = techTrack.toggleAttribute('data-paused');
-    techToggle.textContent = paused ? 'Reanudar' : 'Pausar';
-    techToggle.setAttribute('aria-label', paused ? 'Reanudar franja de tecnologías' : 'Pausar franja de tecnologías');
-  });
 }
 
 if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {

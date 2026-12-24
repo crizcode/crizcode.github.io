@@ -44,13 +44,18 @@
     <section class="hero" id="inicio" aria-labelledby="titulo">
       <div class="wrap hero__grid">
         <div>
-          <p class="hero__name"><span aria-hidden="true"></span>Cristian Villafana</p>
+          <p class="hero__name"><span aria-hidden="true"></span>Cristian Villafana <small>· Disponible para proyectos</small></p>
           <h1 id="titulo">Páginas web<br>para tu <span class="hero__accent">negocio</span><span>.</span></h1>
           <p class="hero__intro">Diseño y desarrollo sitios y aplicaciones web a medida para mostrar tus servicios, recibir cotizaciones y facilitar compras.</p>
           <div class="actions hero__actions">
             <a class="button" href="#contacto">Hablemos de tu web <span aria-hidden="true">↗</span></a>
             <a class="button button--secondary" href="#proyectos">Ver proyectos</a>
           </div>
+          <dl class="portfolio-stats" aria-label="Resumen del portafolio">
+            <div><dt>Tecnologías y herramientas</dt><dd>+15</dd></div>
+            <div><dt>Proyectos publicados</dt><dd>6</dd></div>
+            <div><dt>Repositorios públicos</dt><dd>10</dd></div>
+          </dl>
         </div>
         <div class="hero__visual">
           <div class="hero__portrait">
@@ -58,28 +63,16 @@
           </div>
           <div class="hero__profile">
             <img src="assets/img/marca.svg" width="36" height="36" alt="">
-            <span><strong>Full Stack</strong><small>Con foco en frontend</small></span>
+            <span><strong>Full Stack + Frontend</strong><small>Desarrollo web a medida</small></span>
           </div>
         </div>
       </div>
     </section>
     <div class="tech-strip">
-      <div class="wrap tech-strip__inner">
-        <div class="tech-strip__viewport">
-          <div class="tech-strip__track">
-            <ul aria-label="Tecnologías y servicios">
-              <li>HTML5 y CSS3</li><li>JavaScript</li><li>Angular</li><li>Node.js</li><li>WordPress</li><li>Hosting y dominio</li>
-            </ul>
-          </div>
-        </div>
-        <button class="tech-strip__toggle" type="button" aria-label="Pausar franja de tecnologías" hidden>Pausar</button>
-      </div>
+      <ul class="wrap" aria-label="Tecnologías y servicios">
+        <li>HTML5 y CSS3</li><li>JavaScript</li><li>Angular</li><li>Node.js</li><li>WordPress</li><li>Hosting y dominio</li>
+      </ul>
     </div>
-    <dl class="wrap portfolio-stats" aria-label="Resumen del portafolio">
-      <div><dt>Proyectos en el portafolio</dt><dd>6</dd></div>
-      <div><dt>Repositorios públicos</dt><dd>10</dd></div>
-      <div><dt>Servicios web</dt><dd>3</dd></div>
-    </dl>
     <section class="section wrap" id="servicios" aria-labelledby="servicios-titulo">
       <h2 id="servicios-titulo">Servicios</h2>
       <div class="services">
@@ -233,6 +226,27 @@
       </div>
       <div class="actions section__actions">
         <a class="button" href="#contacto">Pedir cotización <span aria-hidden="true">↘</span></a>
+      </div>
+    </section>
+    <section class="section wrap" id="confianza" aria-labelledby="confianza-titulo">
+      <h2 id="confianza-titulo">Confianza para tu proyecto</h2>
+      <p class="section__intro">Sabes qué vamos a construir, cómo avanzamos y qué revisamos antes de publicar.</p>
+      <div class="trust-grid">
+        <article class="panel trust-card">
+          <span aria-hidden="true">✓</span>
+          <h3>Alcance claro</h3>
+          <p>Acordamos las páginas, las funciones y la fecha estimada antes de empezar.</p>
+        </article>
+        <article class="panel trust-card">
+          <span aria-hidden="true">✓</span>
+          <h3>Revisión contigo</h3>
+          <p>Probamos la navegación, los enlaces y los formularios en celular antes de la entrega.</p>
+        </article>
+        <article class="panel trust-card">
+          <span aria-hidden="true">✓</span>
+          <h3>Puesta en marcha</h3>
+          <p>Configuro el hosting, el dominio y HTTPS para dejar tu sitio listo para publicar.</p>
+        </article>
       </div>
     </section>
     <section class="section wrap about" id="faq" aria-labelledby="faq-titulo">
