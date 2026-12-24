@@ -156,7 +156,14 @@ section[id], main[id] { scroll-margin-top: 80px; }
   object-position: center 65%;
 }
 .hero__profile { display: none; }
-.tech-strip { border-block: 1px solid var(--line); background: var(--surface); }
+.tech-strip {
+  --tech-duration: 30s;
+  border-block: 1px solid var(--line);
+  background: var(--surface);
+}
+@media (width < 48rem) {
+  .tech-strip { --tech-duration: 58s; }
+}
 .tech-strip__items {
   display: flex;
   flex-wrap: wrap;
@@ -184,7 +191,7 @@ section[id], main[id] { scroll-margin-top: 80px; }
   .tech-strip[data-loop] .tech-strip__track {
     display: flex;
     width: max-content;
-    animation: tech-scroll 30s linear infinite;
+    animation: tech-scroll var(--tech-duration) linear infinite;
   }
   .tech-strip[data-loop] .tech-strip__items {
     display: flex;
@@ -197,9 +204,15 @@ section[id], main[id] { scroll-margin-top: 80px; }
   .tech-strip[data-loop] {
     mask-image: linear-gradient(to right, transparent, #000 clamp(1rem, 7vw, 8rem), #000 calc(100% - clamp(1rem, 7vw, 8rem)), transparent);
   }
-  .tech-strip:hover .tech-strip__track,
-  .tech-strip:focus-within .tech-strip__track { animation-play-state: paused; }
-  @keyframes tech-scroll { to { transform: translateX(-50%); } }
+  .tech-strip:focus-visible .tech-strip__track { animation-play-state: paused; }
+  @media (hover: hover) and (pointer: fine) {
+    .tech-strip:hover .tech-strip__track { animation-play-state: paused; }
+  }
+  /* Each copy is half the track, including its share of the gap at the seam. */
+  @keyframes tech-scroll {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
 }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.2rem; }
 .hero__actions { gap: .3rem .5rem; }
