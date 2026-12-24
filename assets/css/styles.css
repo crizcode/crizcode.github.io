@@ -219,11 +219,13 @@ section[id], main[id] { scroll-margin-top: 80px; }
   .header__inner { gap: .4rem; }
   .header__quote {
     display: inline-flex;
+    visibility: hidden;
     margin-inline-start: auto;
     padding-inline: .55rem;
     font-size: .8125rem;
     white-space: nowrap;
   }
+  .header__quote[data-visible] { visibility: visible; }
   .nav--ready { margin-inline-start: 0; }
 }
 @media (width < 25.5rem) {

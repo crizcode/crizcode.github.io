@@ -71,7 +71,22 @@ if (nav && menuButton && navList) {
 
 const sections = navLinks.map((link) => document.getElementById(link.hash.slice(1))).filter(Boolean);
 
-function updateActiveLink() {
+const mobileQuote = document.querySelector('.header__quote');
+const siteHeader = mobileQuote?.closest('.header');
+const hero = document.getElementById('inicio');
+const contact = document.getElementById('contacto');
+
+function updateNavigation() {
+  if (mobileQuote && siteHeader && hero && contact) {
+    // Keep the threshold aligned with the gap above anchor targets.
+    const anchorOffset = parseFloat(getComputedStyle(hero).scrollMarginTop) || 0;
+    const top = Math.max(siteHeader.getBoundingClientRect().bottom, anchorOffset);
+    const showQuote = !desktop.matches &&
+      Math.ceil(hero.getBoundingClientRect().bottom) <= Math.ceil(top) &&
+      contact.getBoundingClientRect().top >= window.innerHeight;
+    mobileQuote.toggleAttribute('data-visible', showQuote);
+  }
+
   if (!sections.length) return;
   const marker = Math.max(85, window.innerHeight * .35);
   const atBottom = window.scrollY > 0 &&
@@ -92,13 +107,13 @@ if (sections.length) {
     if (frame) return;
     frame = requestAnimationFrame(() => {
       frame = undefined;
-      updateActiveLink();
+      updateNavigation();
     });
   };
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('resize', scheduleUpdate);
   window.addEventListener('hashchange', scheduleUpdate);
-  updateActiveLink();
+  updateNavigation();
 
   if ('IntersectionObserver' in window) {
     const visibility = new IntersectionObserver(scheduleUpdate);
