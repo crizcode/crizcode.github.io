@@ -77,8 +77,10 @@ const hero = document.getElementById('inicio');
 const contact = document.getElementById('contacto');
 
 const scrollProgress = document.querySelector('.scroll-progress');
+const backTop = document.querySelector('.back-top');
 
 function updateNavigation() {
+  backTop?.toggleAttribute('data-visible', window.scrollY > window.innerHeight * .6);
   if (scrollProgress) {
     const range = root.scrollHeight - window.innerHeight;
     const progress = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
