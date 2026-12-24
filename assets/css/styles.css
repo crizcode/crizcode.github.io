@@ -43,6 +43,7 @@ a { color: var(--accent); text-underline-offset: .24em; }
 section[id], main[id] { scroll-margin-top: 80px; }
 .wrap { width: min(100% - 2rem, 72rem); margin-inline: auto; }
 .section { padding-block: var(--space); border-top: 1px solid var(--line); }
+.section__actions { margin-block-start: 1rem; }
 .section__intro { margin: -.35rem 0 1.25rem; color: var(--muted); }
 .skip { position: fixed; inset: .5rem auto auto .5rem; z-index: 4; padding: .6rem; background: var(--surface); transform: translateY(-150%); }
 .skip:focus { transform: none; }
@@ -91,7 +92,6 @@ section[id], main[id] { scroll-margin-top: 80px; }
 
 /* ===== SERVICIOS ===== */
 .services { display: grid; gap: .65rem; }
-.services__actions { margin-block-start: 1rem; }
 .service {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
