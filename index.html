@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Cristian Villafana (CrizCode). Desarrollo frontend, sitios en WordPress y configuración de hosting para negocios.">
   <meta name="theme-color" content="#0a0d09">
@@ -63,9 +64,16 @@
       </div>
     </section>
     <div class="tech-strip">
-      <ul class="wrap" aria-label="Tecnologías y servicios">
-        <li>HTML5 y CSS3</li><li>JavaScript</li><li>Angular</li><li>Node.js</li><li>WordPress</li><li>Hosting y dominio</li>
-      </ul>
+      <div class="wrap tech-strip__inner">
+        <div class="tech-strip__viewport">
+          <div class="tech-strip__track">
+            <ul aria-label="Tecnologías y servicios">
+              <li>HTML5 y CSS3</li><li>JavaScript</li><li>Angular</li><li>Node.js</li><li>WordPress</li><li>Hosting y dominio</li>
+            </ul>
+          </div>
+        </div>
+        <button class="tech-strip__toggle" type="button" aria-label="Pausar franja de tecnologías" hidden>Pausar</button>
+      </div>
     </div>
     <dl class="wrap portfolio-stats" aria-label="Resumen del portafolio">
       <div><dt>Proyectos en el portafolio</dt><dd>6</dd></div>

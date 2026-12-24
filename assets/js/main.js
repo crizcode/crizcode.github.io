@@ -129,11 +129,11 @@ if (sections.length) {
     const reveal = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        if (!reducedMotion.matches) entry.target.classList.add('section--entered');
+        if (!reducedMotion.matches) entry.target.classList.add('is-revealed');
         observer.unobserve(entry.target);
       });
     });
-    document.querySelectorAll('.section').forEach((section) => reveal.observe(section));
+    document.querySelectorAll('.hero__grid > *, .section h2, .service, .about__steps li, .about__photo, .stack__group, .project, .faq-item, .contact__channel, .quote-form').forEach((item) => reveal.observe(item));
   }
 }
 
@@ -183,29 +183,95 @@ if (copyStatus && navigator.clipboard?.writeText) {
   });
 }
 
+const stats = document.querySelector('.portfolio-stats');
+if (stats && !reducedMotion.matches && 'IntersectionObserver' in window) {
+  const countObserver = new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+
+    const values = [...stats.querySelectorAll('dd')].map((element) => ({
+      element, total: Number(element.textContent)
+    }));
+    const start = performance.now();
+
+    function count(now) {
+      const progress = reducedMotion.matches ? 1 : Math.min((now - start) / 850, 1);
+      const eased = 1 - (1 - progress) ** 3;
+      values.forEach(({ element, total }) => {
+        element.textContent = Math.round(total * eased);
+      });
+      if (progress < 1) requestAnimationFrame(count);
+    }
+    requestAnimationFrame(count);
+  }, { threshold: .45 });
+  countObserver.observe(stats);
+}
+
+const techTrack = document.querySelector('.tech-strip__track');
+const techToggle = document.querySelector('.tech-strip__toggle');
+if (techTrack && techToggle) {
+  const copy = techTrack.firstElementChild.cloneNode(true);
+  copy.setAttribute('aria-hidden', 'true');
+  copy.classList.add('tech-strip__copy');
+  techTrack.append(copy);
+  techToggle.hidden = false;
+  techToggle.addEventListener('click', () => {
+    const paused = techTrack.toggleAttribute('data-paused');
+    techToggle.textContent = paused ? 'Reanudar' : 'Pausar';
+    techToggle.setAttribute('aria-label', paused ? 'Reanudar franja de tecnologías' : 'Pausar franja de tecnologías');
+  });
+}
+
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.querySelectorAll('.stack__group').forEach((card) => {
+    card.addEventListener('pointermove', (event) => {
+      if (reducedMotion.matches) return;
+      const bounds = card.getBoundingClientRect();
+      card.style.setProperty('--light-x', (event.clientX - bounds.left) + 'px');
+      card.style.setProperty('--light-y', (event.clientY - bounds.top) + 'px');
+    });
+  });
+}
+
 const quoteForm = document.getElementById('quote-form');
 const quoteDraft = document.getElementById('quote-draft');
-const contactEmail = document.getElementById('contact-email');
 
-if (quoteForm && quoteDraft && contactEmail) {
+if (quoteForm && quoteDraft) {
   const draftPanel = quoteDraft.parentElement;
+  const nameField = quoteForm.elements.namedItem('name');
+  const messageField = quoteForm.elements.namedItem('message');
+
   quoteForm.hidden = false;
   quoteForm.addEventListener('submit', (event) => {
     event.preventDefault();
     const fields = new FormData(quoteForm);
-    const subject = encodeURIComponent('Cotización: ' + fields.get('type'));
-    const body = encodeURIComponent(
-      'Hola, Cristian. Quisiera cotizar un proyecto.\n\n' +
-      'Nombre: ' + fields.get('name').trim() + '\n' +
-      'Correo: ' + fields.get('email').trim() + '\n' +
-      'Tipo de proyecto: ' + fields.get('type') + '\n\n' +
-      fields.get('message').trim()
-    );
-    quoteDraft.href = contactEmail.href + '?subject=' + subject + '&body=' + body;
+    const name = fields.get('name').replace(/[\x00-\x1f\x7f]/g, ' ').trim();
+    const message = fields.get('message')
+      .replace(/\r\n?/g, '\n')
+      .replace(/[\x00-\x08\x0b-\x1f\x7f]/g, '')
+      .trim();
+
+    nameField.setCustomValidity(name ? '' : 'Escribe tu nombre.');
+    messageField.setCustomValidity(message ? '' : 'Describe qué necesitas para tu proyecto.');
+    if (!quoteForm.reportValidity()) return;
+
+    const body = [
+      'Hola, Cristian. Quisiera cotizar un proyecto.',
+      '',
+      'Nombre: ' + name,
+      'Correo: ' + fields.get('email').trim(),
+      'Tipo de proyecto: ' + fields.get('type'),
+      '',
+      message
+    ].join('\n');
+    // Form values belong only in the encoded plain-text body.
+    quoteDraft.href = 'mailto:crizcode09@gmail.com?subject=Cotizaci%C3%B3n%20web&body=' + encodeURIComponent(body);
     draftPanel.hidden = false;
     quoteDraft.focus();
   });
   quoteForm.addEventListener('input', () => {
+    nameField.setCustomValidity('');
+    messageField.setCustomValidity('');
     draftPanel.hidden = true;
     quoteDraft.removeAttribute('href');
   });

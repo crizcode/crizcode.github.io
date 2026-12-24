@@ -178,6 +178,45 @@ section[id], main[id] { scroll-margin-top: 80px; }
 .button { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding: .65rem 1rem; border-radius: .65rem; background: var(--button); color: #fff; font-weight: 700; text-decoration: none; }
 .button:hover { text-decoration: underline; }
 
+.tech-strip__toggle, .tech-strip__copy { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .tech-strip:has(.tech-strip__copy) .tech-strip__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .5rem;
+  }
+  .tech-strip:has(.tech-strip__copy) .tech-strip__viewport { overflow: hidden; }
+  .tech-strip:has(.tech-strip__copy) .tech-strip__track {
+    display: flex;
+    width: max-content;
+    animation: tech-scroll 30s linear infinite;
+  }
+  .tech-strip:has(.tech-strip__copy) ul {
+    display: flex;
+    flex: none;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    padding-inline-end: 1.35rem;
+  }
+  .tech-strip:has(.tech-strip__copy) .tech-strip__track[data-paused],
+  .tech-strip__viewport:hover .tech-strip__track { animation-play-state: paused; }
+  .tech-strip__toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    font-size: .8rem;
+    cursor: pointer;
+  }
+  @keyframes tech-scroll { to { transform: translateX(-50%); } }
+  .stack__group:hover {
+    background-image: radial-gradient(13rem circle at var(--light-x, 50%) var(--light-y, 0%), var(--glow), transparent 75%);
+  }
+}
+
 /* ===== SERVICIOS ===== */
 .services { display: grid; gap: .65rem; }
 .service {
@@ -433,7 +472,7 @@ section[id], main[id] { scroll-margin-top: 80px; }
   .projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .section--entered { animation: enter 480ms ease-out both; }
+  .is-revealed { animation: enter 480ms ease-out both; }
   @keyframes enter {
     from { opacity: 0; transform: translateY(14px); }
     to { opacity: 1; transform: translateY(0); }
