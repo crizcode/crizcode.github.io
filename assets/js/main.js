@@ -9,7 +9,7 @@ function updateTheme(theme) {
   if (theme) root.dataset.theme = theme;
   const dark = root.dataset.theme !== 'light';
   themeButton?.setAttribute('aria-pressed', String(dark));
-  themeColor?.setAttribute('content', dark ? '#101012' : '#f8f7fc');
+  themeColor?.setAttribute('content', dark ? '#141613' : '#f6f5ef');
 }
 
 let savedTheme;
