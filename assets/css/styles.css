@@ -248,10 +248,12 @@ section[id], main[id] { scroll-margin-top: 80px; }
 .service p { grid-column: 2; color: var(--muted); font-size: .94rem; }
 
 /* ===== SOBRE MÍ ===== */
+#sobre-mi { padding-block-end: clamp(1.35rem, 2.8vw, 2rem); }
+#sobre-mi + #stack { padding-block-start: clamp(1.6rem, 3.2vw, 2.5rem); }
 .about { display: grid; gap: 0 2rem; }
 .about p { max-width: 64ch; color: var(--muted); }
 .about p + p { margin-top: .85rem; }
-.about__steps { counter-reset: process; display: grid; gap: .5rem; list-style: none; margin: 1rem 0; padding: 0; }
+.about__steps { counter-reset: process; display: grid; gap: .5rem; list-style: none; margin: 1rem 0 0; padding: 0; }
 .about__steps li { counter-increment: process; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .75rem; row-gap: .15rem; padding: .75rem .85rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--surface); }
 .about__steps li::before {
   content: counter(process, decimal-leading-zero);
