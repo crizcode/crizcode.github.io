@@ -398,7 +398,7 @@ section[id], main[id] { scroll-margin-top: 80px; }
   text-align: center;
 }
 .trust__head h2 { margin: 0; font-size: clamp(1.9rem, 4.6vw, 3.25rem); text-wrap: balance; }
-.trust__label, .stack__label, .faq__label {
+.trust__label, .stack__label, .faq__label, .contact__label {
   display: inline-flex;
   align-items: center;
   gap: .55rem;
@@ -408,7 +408,7 @@ section[id], main[id] { scroll-margin-top: 80px; }
   letter-spacing: .09em;
   text-transform: uppercase;
 }
-.trust__label::before, .stack__label::before, .faq__label::before { content: ""; width: 1.15rem; height: 1px; background: currentColor; }
+.trust__label::before, .stack__label::before, .faq__label::before, .contact__label::before { content: ""; width: 1.15rem; height: 1px; background: currentColor; }
 .trust-card__stars { color: var(--accent); font-size: .95rem; letter-spacing: .15em; line-height: 1; }
 .trust-grid { display: grid; gap: clamp(.85rem, 2vw, 1.35rem); }
 .trust-card {
@@ -483,17 +483,33 @@ section[id], main[id] { scroll-margin-top: 80px; }
 /* ===== CONTACTO ===== */
 .contact { display: grid; align-items: start; gap: 1.5rem; }
 .contact__info, .quote-form { min-width: 0; }
-.contact__info > p { color: var(--muted); }
+.contact__info > p:not(.contact__label) { color: var(--muted); }
 .contact__channels { display: grid; gap: .55rem; margin-block: 1rem; }
 .contact__channel {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: .15rem .5rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .55rem .75rem;
   align-items: center;
-  padding: .7rem .85rem;
+  padding: .8rem;
 }
-.contact__channel :is(a, span) { grid-column: 1; overflow-wrap: anywhere; }
-.contact__channel button { grid-column: 2; grid-row: 1 / span 2; }
+.contact__channel:focus-within { border-color: var(--accent); }
+.contact__icon {
+  display: grid;
+  place-items: center;
+  width: 2.45rem;
+  height: 2.45rem;
+  border-radius: .65rem;
+  background: var(--chip);
+  color: var(--accent);
+}
+.contact__identity { min-width: 0; }
+.contact__identity strong { display: block; }
+.contact__identity :is(a, span) { font-size: .92rem; overflow-wrap: anywhere; }
+.contact__channel button { grid-column: 2; justify-self: start; }
+@media (min-width: 64rem) {
+  .contact__channel { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .contact__channel button { grid-column: 3; }
+}
 .contact__channel button, .contact__template button { font-size: .85rem; }
 .contact__template, .quote-form { padding: clamp(.9rem, 2.5vw, 1.5rem); }
 .contact__template h3 { margin-bottom: .5rem; font-size: 1.05rem; }
